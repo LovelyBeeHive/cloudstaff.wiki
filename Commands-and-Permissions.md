@@ -1,11 +1,13 @@
 # Commands and Permissions
 
-All command permissions default to operators (`default: op`). Assign individual nodes or groups with a permission manager such as LuckPerms.
+Moderation and staff-tool permissions default to operators (`default: op`). Assign individual nodes or groups with a permission manager such as LuckPerms. The help command is available to everyone and only lists commands the sender has permission to use.
 
 ## Commands
 
 | Command | Description | Permission |
 | --- | --- | --- |
+| `/cloudstaff help` (alias: `/cs help`) | Show available CloudStaff commands and permissions | None; lists commands available to you |
+| `/cloudstaff reload` (alias: `/cs reload`) | Reload CloudStaff configuration | `cloudstaff.admin` |
 | `/ban <player> [reason]` | Permanently ban a player | `cloudstaff.ban` |
 | `/tempban <player> <duration> [reason]` | Ban for a limited time | `cloudstaff.ban` |
 | `/unban <player>` | Lift a ban | `cloudstaff.ban` |
@@ -19,7 +21,6 @@ All command permissions default to operators (`default: op`). Assign individual 
 | `/staffchat [message]` | Toggle staff chat or send a staff-only message; alias `/sc` | `cloudstaff.staffchat` |
 | `/vanish` | Toggle vanish; alias `/v` | `cloudstaff.vanish` |
 | `/freeze <player>` | Freeze or unfreeze an online player | `cloudstaff.freeze` |
-| `/cloudstaff reload` | Reload CloudStaff configuration | `cloudstaff.admin` |
 
 Timed punishments accept seconds, minutes, hours, days, weeks, and 30-day months. Examples: `30m`, `2h`, `7d`, `1w`, `1mo`, `1d12h`.
 
@@ -31,8 +32,9 @@ Timed punishments accept seconds, minutes, hours, days, weeks, and 30-day months
 | `cloudstaff.notify` | Operators | Receives punishment and freeze alerts |
 | `cloudstaff.exempt` | Operators | Exempt from punishment and freeze checks for online targets, unless the staff member has `cloudstaff.admin` |
 | `cloudstaff.nolog` | Nobody | Excludes the player’s commands from command history |
+| `cloudstaff.admin` | Operators | Can reload configuration and bypass the exemption check |
 
-`cloudstaff.admin` also bypasses the exemption check. Grant it only to trusted administrators.
+Grant `cloudstaff.admin` only to trusted administrators.
 
 ## LuckPerms example
 
